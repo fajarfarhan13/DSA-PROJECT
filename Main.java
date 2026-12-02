@@ -147,16 +147,29 @@ class CourseManager {
     // LinkedList: Unavailable courses ki waiting list
     LinkedList<Course> waitingList = new LinkedList<>();
 
-    void addCourse(Course course) {
+    
+void addCourse(Course course) {
 
-        courses.add(course);
-        courseMap.put(course.code, course);
-        courseCodes.add(course.code);
+    String code = course.code.trim().toUpperCase();
 
-        if (!course.available) {
-            waitingList.add(course);
-        }
+    if (courseCodes.contains(code)) {
+        System.out.println("Course already exists!");
+        return;
     }
+
+    course.code = code;
+
+    courses.add(course);
+    courseMap.put(code, course);
+    courseCodes.add(code);
+
+    if (!course.available) {
+        waitingList.add(course);
+    }
+
+    System.out.println("Course added successfully!");
+}
+
 
     // All courses display karna
     void showCourses() {
