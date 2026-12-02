@@ -167,18 +167,21 @@ class CourseManager {
         }
     }
 
-    // Course search karna
-    void searchCourse(String code) {
+    // Course search karna with input validation 
+   
+void searchCourse(String code) {
 
-        Course course = courseMap.get(code.toUpperCase());
+    String searchCode = code.trim().toUpperCase();
 
-        if (course != null) {
-            System.out.println("\nCourse Found:");
-            course.display();
-        } else {
-            System.out.println("Course not found!");
-        }
+    Course course = courseMap.get(searchCode);
+
+    if (course != null) {
+        System.out.println("\nCourse Found:");
+        course.display();
+    } else {
+        System.out.println("Course not found!");
     }
+}
 
     // Sirf available courses return karna
     ArrayList<Course> getAvailableCourses() {
